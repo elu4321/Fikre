@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Easter Surprise </title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #fff1f7, #e6f7ff);
+    overflow-x: hidden;
+}
+
+/* Title */
+h1 {
+    color: #ff4da6;
+    margin-top: 30px;
+    font-size: 2.8em;
+    animation: pop 1.5s infinite alternate;
+}
+
+/* Bunny */
+.bunny { font-size: 60px; animation: bounce 2s infinite; }
+
+p { color: #444; }
+
+/* Buttons */
+button {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4da6;
+    color: white;
+    cursor: pointer;
+}
+button:hover { transform: scale(1.05); }
+
+/* Cards */
+.card {
+    display: none;
+    background: white;
+    margin: 15px auto;
+    padding: 15px;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Eggs */
+.egg {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+    animation: float 6s linear infinite;
+}
+
+/* Score */
+#score {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* Animations */
+@keyframes bounce {
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+}
+@keyframes pop {
+    from{transform:scale(1)}
+    to{transform:scale(1.08)}
+}
+@keyframes float {
+    from{transform:translateY(100vh)}
+    to{transform:translateY(-10vh)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5d6b6c4c9a.mp3">
+</audio>
+
+<h1>🐣 Easter Surprise </h1>
+
+<div class="bunny">🐰</div>
+
+<p>Click eggs, unlock surprises, and enjoy ✨</p>
+
+<p><b>Inside joke:</b> dengitehal ende? 😂</p>
+
+<div id="score">🥚 Eggs collected: 0</div>
+
+<button onclick="openSurprise()">🎁 Open Surprise</button>
+<button onclick="playMusic()">🎵 Play Music</button>
+<button onclick="unlockSecret()">🔐 Secret</button>
+
+<div class="card" id="surprise">
+    <h2>💌 Surprise Message</h2>
+    <p>
+        Happy Easter!You just unlocked your gift 🎉
+    </p>
+</div>
+
+<div class="card" id="secret">
+    <h2>🔐 Secret Message</h2>
+    <p id="secretText">Enter password to unlock</p>
+    <input id="pass" placeholder="Enter password">
+    <button onclick="checkPass()">Unlock</button>
+</div>
+
+<script>
+
+let score = 0;
+
+// music
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+// surprise + confetti
+function openSurprise(){
+    document.getElementById("surprise").style.display = "block";
+    confetti();
+}
+
+// secret system
+function unlockSecret(){
+    document.getElementById("secret").style.display = "block";
+}
+
+function checkPass(){
+    let val = document.getElementById("pass").value;
+    if(val === "dengitehal"){
+        document.getElementById("secretText").innerHTML =
+        "😂 You actually remembered it... Happy Easter!!🐣";
+        confetti();
+    } else {
+        document.getElementById("secretText").innerHTML =
+        "❌ Nope... try again 😭";
+    }
+}
+
+// egg game
+for(let i=0;i<15;i++){
+    let egg = document.createElement("div");
+    egg.className = "egg";
+    egg.innerHTML = "🥚";
+    egg.style.left = Math.random()*100 + "vw";
+    egg.style.animationDuration = (3+Math.random()*5)+"s";
+
+    egg.onclick = function(){
+        score++;
+        document.getElementById("score").innerText =
+        "🥚 Eggs collected: " + score;
+        egg.remove();
+    };
+
+    document.body.appendChild(egg);
+}
+
+// simple confetti
+function confetti(){
+    for(let i=0;i<30;i++){
+        let c = document.createElement("div");
+        c.innerHTML = "🎉";
+        c.style.position = "fixed";
+        c.style.left = Math.random()*100+"vw";
+        c.style.top = "-10px";
+        c.style.fontSize = "20px";
+        c.style.animation = "float 2s linear";
+        document.body.appendChild(c);
+
+        setTimeout(()=>c.remove(),2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
